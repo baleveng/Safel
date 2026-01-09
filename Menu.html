@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFEL INDUSTRIE SARL - Votre partenaire pour la fabrication mécanique</title>
+    <style>
+        /* Les styles restent inchangés car ils ne contiennent pas de texte visible */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #03756291 0%, #011227af 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+
+        .hero-slider {
+    position: relative;
+    height: 600px;
+    overflow: hidden;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain; 
+    background-repeat: no-repeat; 
+    background-position: center center;
+}
+
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(91, 94, 95, 0) 0%, rgba(106, 104, 107, 0) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: rgb(5, 102, 107);
+            text-align:left;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: white;
+            width: 40px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sparte-section {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .sparte-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sparte-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .sparte-header h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .sparte-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 800px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid #f0f0f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+
+        .product-image {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, #667eea00 0%, #764ba200 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 60%);
+        }
+
+        .product-content {
+            padding: 2rem;
+        }
+
+        .product-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+
+        .product-content p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .about {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.15rem;
+            line-height: 1.9;
+        }
+
+        .features {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .features .section-title {
+            color: white;
+        }
+
+        .features .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .references {
+            background: #f8f9fa;
+        }
+
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .reference-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+            font-weight: bold;
+            font-size: 1.15rem;
+            color: #1e3c72;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .reference-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .contact {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2.5rem;
+            border-radius: 16px;
+        }
+
+        .contact-info h3 {
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #1e3c72;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2.5rem;
+            border-radius: 16px;
+        }
+
+        .contact-form h3 {
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem 3.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-slider {
+                height: 450px;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1e3b720c;
+                padding: 1rem;
+                gap: 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav li {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sparte-header {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo">SAFEL INDUSTRIE SARL</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#about">À Propos</a></li>
+                    <li><a href="#sparten">Secteurs</a></li>
+                    <li><a href="#features">Services</a></li>
+                    <li><a href="#references">Références</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+ <div class="hero-slider" id="home">
+
+    <!-- Slide 1 -->
+    <div class="hero-slide active" 
+         style="background-image: linear-gradient(135deg, rgba(3, 56, 12, 0.212), rgba(24, 4, 44, 0.253)),
+         url('bilder/hero1.jpg');">
+        <div class="hero-content">
+            <h1>Précision pour votre production</h1>
+            <p>Outils et matériaux de haute qualité pour l'excellence industrielle</p>
+        </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide" 
+         style="background-image: linear-gradient(135deg, rgba(30, 59, 114, 0.096), rgba(2, 29, 16, 0.164)),
+         url('bilder/hero2.jpg');">
+        <div class="hero-content">
+            <h1>La qualité depuis des années</h1>
+            <p>Votre partenaire fiable pour l'ingénierie mécanique et l'industrie</p>
+        </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide" 
+         style="background-image: linear-gradient(135deg, rgba(4, 44, 29, 0.11), rgba(19, 5, 32, 0.027)),
+         url('bilder/hero3.jpg');">
+        <div class="hero-content">
+            <h1>La confiance des grandes entreprises</h1>
+            <p>Des solutions éprouvées pour les exigences de fabrication les plus élevées</p>
+        </div>
+    </div>
+
+</div>
+
+
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">À Propos de Nous</h2>
+            <p class="section-subtitle">Votre partenaire compétent pour la qualité industrielle</p>
+            <div class="about-content">
+                <p>Avec des années d'expérience et une expertise approfondie, nous sommes votre partenaire de confiance dans le domaine des outils et fournitures industrielles pour la fabrication de machines. Notre entreprise est synonyme de qualité supérieure, de conseil complet et de livraison fiable.</p>
+                <p style="margin-top: 1.5rem;">Nous fournissons des entreprises renommées dans divers secteurs industriels et convainquons par notre large gamme de produits de haute qualité. Des outils de précision aux matériaux spécialisés – vous trouverez chez nous tout pour vos besoins de fabrication.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sparten">
+        <div class="container">
+            <h2 class="section-title">Nos Secteurs</h2>
+            <p class="section-subtitle">Une gamme complète pour toutes les exigences de la fabrication mécanique</p>
+<div class="sparte-section">
+    <div class="sparte-header">
+        <h3>🔧 Outils de Précision & Usinage</h3>
+        <p>Des outils de haute qualité pour un usinage précis et une efficacité maximale dans la production. Des outils standards aux solutions spéciales pour les applications exigeantes.</p>
+    </div>
+
+    <div class="products-grid">
+
+        <!-- Produkt 1 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="bilder/hero2.jpg" alt="Outils de Coupe">
+            </div>
+            <div class="product-content">
+                <h4>Outils de Coupe</h4>
+                <p>Outils de coupe de haute précision pour divers matériaux. Durables, tranchants et conçus pour les plus hautes exigences.</p>
+            </div>
+        </div>
+
+        <!-- Produkt 2 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="bilder/hero1.jpg" alt="Outils d'Usinage">
+            </div>
+            <div class="product-content">
+                <h4>Outils d'Usinage</h4>
+                <p>Fraises, forets et outils de tournage professionnels pour un usinage efficace. Durée de vie et précision optimales.</p>
+            </div>
+        </div>
+
+        <!-- Produkt 3 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="bilder/hero3.jpg" alt="Outils Spéciaux">
+            </div>
+            <div class="product-content">
+                <h4>Outils Spéciaux</h4>
+                <p>Solutions d'outillage sur mesure pour les besoins de fabrication spécifiques et les processus d'usinage complexes.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+            <div class="sparte-section">
+                <div class="sparte-header" style="background: linear-gradient(135deg, #025032 0%, #047575 100%);">
+                    <h3>🧪 Plastiques Techniques & Matériaux Haute Performance</h3>
+                    <p>Matériaux plastiques spécialisés aux propriétés exceptionnelles pour les composants industriels. Résistants à la température, aux produits chimiques et aux contraintes mécaniques.</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                         <div class="product-image">
+                          <img src="bilder/hero4.jpg" alt="Outils d'Usinage">
+                        </div>
+                        <div class="product-content">
+                            <h4>Téflon (PTFE)</h4>
+                            <p>Téflon résistant aux hautes températures pour joints, paliers lisses et composants soumis à des contraintes chimiques.</p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                         <div class="product-image">
+                          <img src="bilder/hero5.jpg" alt="Outils d'Usinage">
+                          </div>
+                        <div class="product-content">
+                            <h4>Nylon (PA)</h4>
+                            <p>Matériaux en nylon résistants à l'usure pour engrenages, douilles et composants mécaniques à haute résistance.</p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                          <img src="bilder/hero6.jpg" alt="Outils d'Usinage">
+                        </div>
+                        <div class="product-content">
+                            <h4>Plastiques Haute Performance</h4>
+                            <p>PEEK, POM et autres plastiques techniques pour les applications industrielles exigeantes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sparte-section">
+                <div class="sparte-header" style="background: linear-gradient(135deg, #087474 0%, #047575 100%);">
+                    <h3>🥉 Alliages Métalliques & Produits Semi-finis</h3>
+                    <p>Métaux et alliages de qualité pour la construction mécanique. Du bronze au laiton en passant par les alliages spéciaux – disponibles en diverses dimensions et formes.</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                          <img src="bilder/hero1.jpg" alt="Outils d'Usinage">
+                        </div>
+                        <div class="product-content">
+                            <h4>Bronze</h4>
+                            <p>Alliages de bronze de haute qualité pour paliers lisses, douilles et composants résistants à la corrosion.</p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                          <img src="bilder/hero1.jpg" alt="Outils d'Usinage">
+                        </div>
+                        <div class="product-content">
+                            <h4>Laiton</h4>
+                            <p>Matériaux en laiton polyvalents pour éléments de fixation, robinetterie et applications décoratives.</p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                         <div class="product-image">
+                          <img src="bilder/hero1.jpg" alt="Outils d'Usinage">
+                        </div>
+                        <div class="product-content">
+                            <h4>Alliages Spéciaux</h4>
+                            <p>Aluminium, cuivre et autres alliages métalliques selon les exigences et spécifications individuelles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sparte-section">
+                <div class="sparte-header" style="background: linear-gradient(135deg, #04223b 0%, #00f2fe 100%);">
+                    <h3>✏️ Marquage & Auxiliaires</h3>
+                    <p>Auxiliaires d'atelier et de marquage professionnels pour des processus de travail précis. Des aides indispensables pour la planification, le traçage et le contrôle qualité.</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                         <div class="product-image">
+                          <img src="bilder/hero1.jpg" alt="Outils d'Usinage">
+                        </div>
+                       
+                        <div class="product-content">
+                            <h4>Craie Industrielle</h4>
+                            <p>Craie de marquage de haute qualité pour le métal, le bois et d'autres matériaux. Bien visible et facile à enlever.</p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                         <div class="product-image">
+                          <img src="bilder/hero1.jpg" alt="Outils d'Usinage">
+                        </div>
+
+                        <div class="product-content">
+                            <h4>Outils de Traçage</h4>
+                            <p>Pointes à tracer, et marqueurs de précision pour des marquages exacts dans le travail du métal.</p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                         <div class="product-image">
+                          <img src="bilder/hero1.jpg" alt="Outils d'Usinage">
+                        </div>
+
+                        <div class="product-content">
+                            <h4>Instruments de Mesure</h4>
+                            <p>Pieds à coulisse, jauges et appareils de contrôle pour une précision maximale dans l'assurance qualité.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <p class="section-subtitle">Plus que des produits – un service complet pour votre réussite</p>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">💡</div>
+                    <h4>Conseil Expert</h4>
+                    <p>Conseils avisés par des spécialistes expérimentés pour le choix optimal des produits</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚚</div>
+                    <h4>Livraison Rapide</h4>
+                    <p>Livraison fiable et ponctuelle directement sur votre site de production</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚙️</div>
+                    <h4>Fabrication sur Mesure</h4>
+                    <p>Solutions individuelles selon vos exigences spécifiques et vos plans</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔧</div>
+                    <h4>Support Technique</h4>
+                    <p>Assistance technique complète et service après-vente dédié</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="references" id="references">
+        <div class="container">
+            <h2 class="section-title">Nos Références</h2>
+            <p class="section-subtitle">La confiance d'entreprises renommées dans divers secteurs industriels</p>
+            <div class="references-grid">
+                <div class="reference-item">Industrie Automobile<br>Client A</div>
+                <div class="reference-item">Construction Mécanique<br>Client B</div>
+                <div class="reference-item">Aéronautique & Espace<br>Client C</div>
+                <div class="reference-item">Industrie Électrique<br>Client D</div>
+                <div class="reference-item">Technologie Médicale<br>Client E</div>
+                <div class="reference-item">Technologie Énergétique<br>Client F</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact & Demande</h2>
+            <p class="section-subtitle">Nous nous réjouissons de votre message</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Coordonnées</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <strong>Adresse :</strong>
+                            Rue Jojo<br>
+                           202125 Douala, Cameroun
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <strong>Téléphone :</strong>
+                            +237 6 74584652
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <strong>E-Mail :</strong>
+                           info@Safel.cm
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕒</span>
+                        <div>
+                            <strong>Horaires :</strong>
+                            Lundi - Vendredi : 8h00 - 17h00<br>
+                            Samedi sur rendez-vous
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Votre Demande</h3>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label>Nom *</label>
+                            <input type="text" required placeholder="Votre nom">
+                        </div>
+                        <div class="form-group">
+                            <label>E-Mail *</label>
+                            <input type="email" required placeholder="votre@email.fr">
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" placeholder="Optionnel">
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea required placeholder="Votre message pour nous..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Envoyer la demande</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; SAFEL INDUSTRIE SARL. Tous droits réservés.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Mentions Légales | Confidentialité | CGV</p>
+    </footer>
+
+    <script>
+        // Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + slides.length) % slides.length;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function goToSlide(n) {
+            showSlide(n);
+        }
+
+        // Auto-advance slides every 2 seconds
+        setInterval(nextSlide, 5000);
+
+        // Sticky header effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert("Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.");
+        }
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.sparte-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
